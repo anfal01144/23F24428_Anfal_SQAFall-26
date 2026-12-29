@@ -1,5 +1,5 @@
 
- package bean.corner.cafe5;
+package bean.corner.cafe5;
 
 import java.util.Scanner;
 
@@ -24,7 +24,14 @@ public class BeanCornerCafe5 {
             System.out.println("0. Finish Order");
 
             System.out.print("Select an item: ");
-            choice = input.nextInt();
+
+            if (input.hasNextInt()) {
+                choice = input.nextInt();
+            } else {
+                System.out.println("Invalid input. Please enter a number.");
+                input.next();
+                continue;
+            }
 
             if (choice == 0) {
                 break;
@@ -51,7 +58,14 @@ public class BeanCornerCafe5 {
             }
 
             System.out.print("Enter quantity: ");
-            quantity = input.nextInt();
+
+            if (input.hasNextInt()) {
+                quantity = input.nextInt();
+            } else {
+                System.out.println("Invalid input. Please enter a valid quantity.");
+                input.next();
+                continue;
+            }
 
             if (quantity > 0) {
                 double itemTotal = price * quantity;
@@ -71,3 +85,4 @@ public class BeanCornerCafe5 {
         input.close();
     }
 }
+
