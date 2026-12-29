@@ -1,7 +1,8 @@
-
+ 
 package bean.corner.cafe5;
 
 import java.util.Scanner;
+import java.math.BigDecimal;
 
 public class BeanCornerCafe5 {
 
@@ -9,7 +10,7 @@ public class BeanCornerCafe5 {
 
         Scanner input = new Scanner(System.in);
 
-        double total = 0;
+        BigDecimal total = BigDecimal.ZERO;
         int choice;
         int quantity;
 
@@ -37,21 +38,21 @@ public class BeanCornerCafe5 {
                 break;
             }
 
-            double price = 0;
+            BigDecimal price = BigDecimal.ZERO;
             String itemName = "";
 
             if (choice == 1) {
                 itemName = "Hot Coffee";
-                price = 2.000;
+                price = new BigDecimal("2.000");
             } else if (choice == 2) {
                 itemName = "Iced Coffee";
-                price = 2.500;
+                price = new BigDecimal("2.500");
             } else if (choice == 3) {
                 itemName = "Tea";
-                price = 1.000;
+                price = new BigDecimal("1.000");
             } else if (choice == 4) {
                 itemName = "Chocolate Cake";
-                price = 1.500;
+                price = new BigDecimal("1.500");
             } else {
                 System.out.println("Invalid choice. Please try again.");
                 continue;
@@ -68,21 +69,26 @@ public class BeanCornerCafe5 {
             }
 
             if (quantity > 0) {
-                double itemTotal = price * quantity;
-                total = total + itemTotal;
+                BigDecimal itemTotal = price.multiply(
+                    BigDecimal.valueOf(quantity)
+                );
+
+                total = total.add(itemTotal);
 
                 System.out.println(itemName + " added successfully.");
-                System.out.println("Item total: " + itemTotal + " OMR");
+                System.out.println("Item total: "
+                        + itemTotal.setScale(3) + " OMR");
             } else {
                 System.out.println("Invalid quantity.");
             }
         }
 
         System.out.println("\n----- Order Confirmation -----");
-        System.out.println("Total Price: " + total + " OMR");
+        System.out.println("Total Price: "
+                + total.setScale(3) + " OMR");
         System.out.println("Thank you for ordering from Bean Corner Cafe!");
 
         input.close();
     }
 }
-
+ 
